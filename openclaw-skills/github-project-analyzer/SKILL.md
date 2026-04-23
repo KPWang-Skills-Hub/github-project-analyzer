@@ -14,9 +14,13 @@ description: GitHub 项目技术分析工具。以资深架构师视角分析项
 ## 工作流程
 
 1. **clone 仓库**：`git clone https://github.com/{owner}/{repo}.git ~/.openclaw/workspace/github-repos/{owner}-{repo}/`
-2. **读取源码**：深入分析核心模块的源代码
-3. **生成报告**：调用 MiniMax LLM
-4. **保存报告**：飞书云文档 + 本地文件
+2. **生成 Zread 基线文档**：进入仓库目录，运行 `zread generate`，生成快速上手的结构化文档（团队共享用）
+3. **读取源码**：深入分析核心模块的源代码
+4. **生成报告**：调用 MiniMax LLM，生成资深架构师视角的深度报告
+5. **保存报告**：
+   - 本地：`~/.openclaw/workspace/github-reports/{repo}_{date}.md`
+   - 飞书：`feishu_create_doc` + `folder_token`
+   - Zread 文档：直接存放在仓库的 `.zread/wiki/` 目录下（已由 Zread CLI 管理）
 
 ## 分析框架（六维度）
 
@@ -63,10 +67,14 @@ description: GitHub 项目技术分析工具。以资深架构师视角分析项
 - 选最能体现设计思路的片段
 - 放在核心功能章节的对应功能下方
 
-## 保存报告
+## 双报告输出说明
 
-1. **本地**：`~/.openclaw/workspace/github-reports/{repo}_{date}.md`
-2. **飞书**：`feishu_create_doc` + `folder_token`
+分析完成后会生成两份报告：
+
+| 报告 | 工具 | 用途 | 存储位置 |
+|------|------|------|----------|
+| Zread 基线文档 | Zread CLI | 快速了解项目结构、团队共享 | `{repo}/.zread/wiki/current/` |
+| 深度架构报告 | 本工具（MiniMax LLM） | 深入理解架构设计、技术细节 | 飞书云文档 + 本地 md |
 
 ## 触发示例
 
